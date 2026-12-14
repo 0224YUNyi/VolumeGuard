@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    音频接口项目。
+    负责和 Windows 的 Core Audio 打交道：枚举输出设备、读音量、写音量。
+    用 NAudio 这个开源库来简化调用（MIT 协议，可商用）。
+    这一层和界面分开，方便以后替换或测试。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>VolumeGuard.Audio</RootNamespace>
+    <AssemblyName>VolumeGuard.Audio</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VolumeGuard.Core\VolumeGuard.Core.csproj" />
+  </ItemGroup>
+
+</Project>

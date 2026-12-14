@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    音量卫士（VolumeGuard）主程序项目文件。
+
+    TargetFramework = net48 表示编译目标是 .NET Framework 4.8。
+    选它的原因：Windows 10/11 系统自带这个运行时，用户下载后不用额外装东西。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>VolumeGuard</AssemblyName>
+    <RootNamespace>VolumeGuard</RootNamespace>
+    <Version>0.5.1</Version>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <!-- 程序图标：会同时用于 exe 文件图标和托盘图标 -->
+    <ApplicationIcon>..\..\assets\VolumeGuard.ico</ApplicationIcon>
+    <!-- 自动生成 AssemblyInfo，版本号来自下面的 Version 属性 -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.5.1</Version>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VolumeGuard.Core\VolumeGuard.Core.csproj" />
+    <ProjectReference Include="..\VolumeGuard.Audio\VolumeGuard.Audio.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    核心逻辑项目。
+    这里只放“不依赖 Windows 音频接口”的纯逻辑：配置模型、夹紧策略、暂停状态。
+    好处是可以写单元测试，不需要真的声卡也能验证对错。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>VolumeGuard.Core</RootNamespace>
+    <AssemblyName>VolumeGuard.Core</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>

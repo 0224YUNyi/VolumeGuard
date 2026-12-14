@@ -1,0 +1,20 @@
+# 构建产物
+bin/
+obj/
+dist/
+
+# 本地数据与日志
+VolumeGuard-data/
+*.log
+logs/
+
+# 开发环境与备份
+_backups/
+_tools/
+.vs/
+*.user
+*.suo
+
+# 打包产物
+*.zip
+*.7z

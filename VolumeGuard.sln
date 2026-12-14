@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{0A3BE64E-631D-45B3-9AB6-A95BDD22BF4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VolumeGuard.App", "src\VolumeGuard.App\VolumeGuard.App.csproj", "{7FE4FEC6-6FD2-41C9-96CD-F123FF879A38}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VolumeGuard.Core", "src\VolumeGuard.Core\VolumeGuard.Core.csproj", "{F392B77C-14EA-486F-935F-B89BA80C7805}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VolumeGuard.Audio", "src\VolumeGuard.Audio\VolumeGuard.Audio.csproj", "{07287AD3-0AC3-4AC7-9E18-5C4F018E3316}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{A49BDF1A-EE4D-42AF-94C8-801DB7F581E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VolumeGuard.Tests", "tests\VolumeGuard.Tests\VolumeGuard.Tests.csproj", "{99B2A18E-AAB3-4685-872A-7BBA605EE2E9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7FE4FEC6-6FD2-41C9-96CD-F123FF879A38}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FE4FEC6-6FD2-41C9-96CD-F123FF879A38}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FE4FEC6-6FD2-41C9-96CD-F123FF879A38}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FE4FEC6-6FD2-41C9-96CD-F123FF879A38}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F392B77C-14EA-486F-935F-B89BA80C7805}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F392B77C-14EA-486F-935F-B89BA80C7805}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F392B77C-14EA-486F-935F-B89BA80C7805}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F392B77C-14EA-486F-935F-B89BA80C7805}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07287AD3-0AC3-4AC7-9E18-5C4F018E3316}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07287AD3-0AC3-4AC7-9E18-5C4F018E3316}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07287AD3-0AC3-4AC7-9E18-5C4F018E3316}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07287AD3-0AC3-4AC7-9E18-5C4F018E3316}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99B2A18E-AAB3-4685-872A-7BBA605EE2E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99B2A18E-AAB3-4685-872A-7BBA605EE2E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99B2A18E-AAB3-4685-872A-7BBA605EE2E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99B2A18E-AAB3-4685-872A-7BBA605EE2E9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7FE4FEC6-6FD2-41C9-96CD-F123FF879A38} = {0A3BE64E-631D-45B3-9AB6-A95BDD22BF4C}
+		{F392B77C-14EA-486F-935F-B89BA80C7805} = {0A3BE64E-631D-45B3-9AB6-A95BDD22BF4C}
+		{07287AD3-0AC3-4AC7-9E18-5C4F018E3316} = {0A3BE64E-631D-45B3-9AB6-A95BDD22BF4C}
+		{99B2A18E-AAB3-4685-872A-7BBA605EE2E9} = {A49BDF1A-EE4D-42AF-94C8-801DB7F581E7}
+	EndGlobalSection
+EndGlobal
