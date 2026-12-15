@@ -26,6 +26,9 @@ namespace VolumeGuard.Core.Models
         /// <summary>QQ 邮箱授权码（“向作者反馈”发送时使用，只存本机）。</summary>
         public string FeedbackAuthCode { get; set; } = string.Empty;
 
+        /// <summary>用户自己的 QQ 邮箱（反馈发件人，只存本机）。</summary>
+        public string FeedbackSenderEmail { get; set; } = string.Empty;
+
         /// <summary>
         /// 点右上角 X 时的行为：
         /// false（默认）= 最小化到任务栏；true = 隐藏到系统托盘。
@@ -210,6 +213,7 @@ namespace VolumeGuard.Core.Models
                 AutoStart = AutoStart,
                 AutoStartMode = AutoStartMode,
                 FeedbackAuthCode = FeedbackAuthCode,
+                FeedbackSenderEmail = FeedbackSenderEmail,
                 CloseToTray = CloseToTray,
                 HotkeyEnabled = HotkeyEnabled,
                 HotkeyModifiers = HotkeyModifiers,

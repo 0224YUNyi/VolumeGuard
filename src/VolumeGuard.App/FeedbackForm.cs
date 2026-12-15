@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Net;
@@ -20,6 +21,7 @@ namespace VolumeGuard
         private readonly List<string> _attachments = new List<string>();
         private readonly TextBox _descriptionBox;
         private readonly ListBox _attachmentList;
+        private readonly TextBox _senderBox;
         private readonly TextBox _authCodeBox;
         private readonly Label _reportLabel;
         private readonly Label _statusLabel;
@@ -114,26 +116,41 @@ namespace VolumeGuard
             };
             Controls.Add(_reportLabel);
 
+            Label senderTip = new Label
+            {
+                Text = "你的 QQ 邮箱 / Your QQ email",
+                Location = new Point(20, 340),
+                AutoSize = true
+            };
+            Controls.Add(senderTip);
+
+            _senderBox = new TextBox
+            {
+                Location = new Point(20, 364),
+                Size = new Size(280, 26)
+            };
+            Controls.Add(_senderBox);
+
             Label authTip = new Label
             {
-                Text = "QQ 邮箱授权码（在 QQ 邮箱设置 → 账户 → POP3/SMTP 中生成）/ QQ mail auth code:",
-                Location = new Point(20, 344),
+                Text = "邮箱授权码 / Mail auth code",
+                Location = new Point(320, 340),
                 AutoSize = true
             };
             Controls.Add(authTip);
 
             _authCodeBox = new TextBox
             {
-                Location = new Point(20, 368),
-                Size = new Size(300, 26),
+                Location = new Point(320, 364),
+                Size = new Size(280, 26),
                 PasswordChar = '*'
             };
             Controls.Add(_authCodeBox);
 
             Label authHint = new Label
             {
-                Text = "授权码只保存在本机配置里，用于把反馈发送到 2465620402@qq.com。",
-                Location = new Point(20, 400),
+                Text = "发送时用你的 QQ 邮箱发出（授权码在 QQ 邮箱设置中生成），收件人是作者 2465620402@qq.com；只保存在本机。",
+                Location = new Point(20, 396),
                 AutoSize = true,
                 ForeColor = Color.Gray
             };
@@ -143,7 +160,7 @@ namespace VolumeGuard
             {
                 Text = "发送 / Send",
                 Location = new Point(20, 470),
-                Size = new Size(130, 34)
+                Size = new Size(120, 34)
             };
             sendButton.Click += OnSendClicked;
             Controls.Add(sendButton);
@@ -151,11 +168,30 @@ namespace VolumeGuard
             Button cancelButton = new Button
             {
                 Text = "取消 / Cancel",
-                Location = new Point(160, 470),
-                Size = new Size(130, 34),
+                Location = new Point(150, 470),
+                Size = new Size(100, 34),
                 DialogResult = DialogResult.Cancel
             };
             Controls.Add(cancelButton);
+
+            // 公开用户的反馈入口：不需要作者授权码。
+            Button githubButton = new Button
+            {
+                Text = "在 GitHub 反馈 / GitHub Issues",
+                Location = new Point(300, 470),
+                Size = new Size(180, 34)
+            };
+            githubButton.Click += OnGithubFeedbackClicked;
+            Controls.Add(githubButton);
+
+            Button mailAppButton = new Button
+            {
+                Text = "网页邮箱 / Web mail",
+                Location = new Point(490, 470),
+                Size = new Size(130, 34)
+            };
+            mailAppButton.Click += OnMailAppClicked;
+            Controls.Add(mailAppButton);
 
             CancelButton = cancelButton;
 
@@ -172,6 +208,7 @@ namespace VolumeGuard
             {
                 AppSettings settings = SettingsStore.Load();
                 _authCodeBox.Text = settings.FeedbackAuthCode ?? string.Empty;
+                _senderBox.Text = settings.FeedbackSenderEmail ?? string.Empty;
             }
             catch (Exception)
             {
@@ -255,11 +292,23 @@ namespace VolumeGuard
                 return;
             }
 
+            string senderEmail = _senderBox.Text.Trim();
             string authCode = _authCodeBox.Text.Trim();
+
+            if (string.IsNullOrEmpty(senderEmail))
+            {
+                MessageBox.Show(
+                    "请先填写你的 QQ 邮箱 / Please enter your QQ email",
+                    "向作者反馈 / Feedback",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
             if (string.IsNullOrEmpty(authCode))
             {
                 MessageBox.Show(
-                    "请先填写 QQ 邮箱授权码 / Please enter the QQ mail auth code",
+                    "请先填写邮箱授权码 / Please enter the mail auth code",
                     "向作者反馈 / Feedback",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -303,13 +352,14 @@ namespace VolumeGuard
                     allFiles.Add(reportPath);
                 }
 
-                SendEmail(authCode, allFiles);
+                SendEmail(senderEmail, authCode, allFiles);
 
-                // 保存授权码，下次不用重填。
+                // 保存发件邮箱和授权码，下次不用重填。
                 try
                 {
                     AppSettings settings = SettingsStore.Load();
                     settings.FeedbackAuthCode = authCode;
+                    settings.FeedbackSenderEmail = senderEmail;
                     SettingsStore.Save(settings);
                 }
                 catch (Exception)
@@ -341,15 +391,71 @@ namespace VolumeGuard
             }
         }
 
-        private void SendEmail(string authCode, List<string> files)
+        /// <summary>把“描述 + 诊断报告”合并成一段可粘贴的文本。</summary>
+        private string BuildShareText()
+        {
+            string description = _descriptionBox.Text.Trim();
+            string report;
+            try
+            {
+                report = DiagnosticsBuilder.Build(_crash);
+            }
+            catch (Exception)
+            {
+                report = "(诊断报告生成失败 / failed to build report)";
+            }
+
+            return "【问题描述 / Description】\r\n" + description
+                + "\r\n\r\n【诊断报告 / Diagnostics】\r\n" + report;
+        }
+
+        /// <summary>打开 GitHub Issues 页面，并把“描述 + 诊断报告”复制到剪贴板。</summary>
+        private void OnGithubFeedbackClicked(object sender, EventArgs e)
+        {
+            try
+            {
+                string text = BuildShareText();
+                Clipboard.SetText(text);
+                Process.Start("https://github.com/0224YUNyi/VolumeGuard/issues/new");
+
+                _statusLabel.Text = "已打开 GitHub Issues，内容已复制（" + text.Length + " 字），粘贴即可 / Opened, content copied";
+                _statusLabel.ForeColor = Color.SeaGreen;
+            }
+            catch (Exception ex)
+            {
+                _statusLabel.Text = "打开失败 / Failed: " + ex.Message;
+                _statusLabel.ForeColor = Color.Firebrick;
+            }
+        }
+
+        /// <summary>把内容复制到剪贴板并打开 QQ 邮箱网页版（无需邮件客户端和授权码）。</summary>
+        private void OnMailAppClicked(object sender, EventArgs e)
+        {
+            try
+            {
+                string text = BuildShareText();
+                Clipboard.SetText(text);
+                Process.Start("https://mail.qq.com/");
+
+                _statusLabel.Text = "已打开 QQ 邮箱网页版，内容已复制（" + text.Length + " 字），发到 2465620402@qq.com / Opened QQ web mail, content copied";
+                _statusLabel.ForeColor = Color.SeaGreen;
+            }
+            catch (Exception ex)
+            {
+                _statusLabel.Text = "打开失败 / Failed: " + ex.Message;
+                _statusLabel.ForeColor = Color.Firebrick;
+            }
+        }
+
+        private void SendEmail(string senderEmail, string authCode, List<string> files)
         {
             using (SmtpClient client = new SmtpClient("smtp.qq.com", 587))
             {
                 client.EnableSsl = true;
                 client.Timeout = 30000;
-                client.Credentials = new NetworkCredential(AuthorEmail, authCode);
+                client.Credentials = new NetworkCredential(senderEmail, authCode);
 
-                using (MailMessage message = new MailMessage(AuthorEmail, AuthorEmail))
+                using (MailMessage message = new MailMessage(senderEmail, AuthorEmail))
                 {
                     message.Subject = "VolumeGuard 反馈 / Feedback " + DateTime.Now.ToString("yyyy-MM-dd HH:mm");
                     message.Body = _descriptionBox.Text;
