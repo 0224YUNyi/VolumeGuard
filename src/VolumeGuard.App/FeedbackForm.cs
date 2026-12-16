@@ -31,7 +31,7 @@ namespace VolumeGuard
             _crash = crash;
 
             Text = "向作者反馈 / Feedback to author";
-            ClientSize = new Size(640, 430);
+            ClientSize = new Size(760, 440);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -58,9 +58,8 @@ namespace VolumeGuard
             _reportLabel = new Label
             {
                 Text = "（未生成 / Not generated）",
-                Location = new Point(360, 66),
-                Size = new Size(260, 20),
-                AutoEllipsis = true
+                Location = new Point(360, 64),
+                Size = new Size(380, 22)
             };
             Controls.Add(_reportLabel);
 
@@ -68,7 +67,7 @@ namespace VolumeGuard
             {
                 Text = "诊断报告生成在桌面，关闭本窗口后自动删除。\r\nThe report is generated on the desktop and deleted automatically when this window closes.",
                 Location = new Point(24, 106),
-                Size = new Size(600, 40),
+                Size = new Size(700, 40),
                 ForeColor = Color.FromArgb(90, 90, 90)
             };
             Controls.Add(note);
@@ -84,9 +83,9 @@ namespace VolumeGuard
 
             Label githubNote = new Label
             {
-                Text = "打开 Issues 页面并预填诊断报告（图片/文件需手动拖入）\r\nOpens the Issues page with the report pre-filled (attach images/files manually).",
+                Text = "打开 Issues 并预填报告（图片/文件需手动拖入）\r\nOpens Issues with the report pre-filled (attach images/files manually).",
                 Location = new Point(360, 168),
-                Size = new Size(260, 40),
+                Size = new Size(380, 40),
                 ForeColor = Color.FromArgb(90, 90, 90)
             };
             Controls.Add(githubNote);
@@ -102,9 +101,9 @@ namespace VolumeGuard
 
             Label mailNote = new Label
             {
-                Text = "选择邮箱 → 打开网页 → 登录后把剪贴板内容粘贴到写信页\r\nPick a mail service, sign in, then paste the copied text into a new mail.",
+                Text = "选择邮箱 → 登录后在写信页粘贴内容\r\nPick a mail service, sign in, then paste the copied text.",
                 Location = new Point(360, 228),
-                Size = new Size(260, 40),
+                Size = new Size(380, 40),
                 ForeColor = Color.FromArgb(90, 90, 90)
             };
             Controls.Add(mailNote);
@@ -124,7 +123,7 @@ namespace VolumeGuard
             {
                 Text = "",
                 Location = new Point(24, 362),
-                Size = new Size(600, 40)
+                Size = new Size(700, 40)
             };
             Controls.Add(_statusLabel);
 
