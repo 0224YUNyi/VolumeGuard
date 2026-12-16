@@ -359,9 +359,9 @@ namespace VolumeGuard
             // ---------- 按钮 ----------
             Button openFolderButton = new Button
             {
-                Text = "打开配置文件夹 / Open folder",
+                Text = "打开配置文件夹 / Open config folder",
                 Location = new Point(24, 568),
-                Size = new Size(180, 32)
+                Size = new Size(210, 32)
             };
             openFolderButton.Click += OnOpenFolderClicked;
             Controls.Add(openFolderButton);
@@ -372,7 +372,7 @@ namespace VolumeGuard
             Button exitButton = new Button
             {
                 Text = "退出程序 / Exit",
-                Location = new Point(212, 568),
+                Location = new Point(244, 568),
                 Size = new Size(120, 32)
             };
             exitButton.Click += delegate { ExitApplication(); };
@@ -380,9 +380,9 @@ namespace VolumeGuard
 
             Button feedbackButton = new Button
             {
-                Text = "向作者反馈 / Feedback",
-                Location = new Point(340, 568),
-                Size = new Size(160, 32)
+                Text = "向作者反馈 / Feedback to author",
+                Location = new Point(374, 568),
+                Size = new Size(230, 32)
             };
             feedbackButton.Click += delegate
             {
