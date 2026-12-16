@@ -264,15 +264,15 @@ namespace VolumeGuard
             // 时 / 分 / 秒 输入
             _pauseHourBox = CreateTimeBox(0, 23);
             _pauseIdlePanel.Controls.Add(_pauseHourBox);
-            _pauseIdlePanel.Controls.Add(CreateTimeCaption("时", 56));
+            _pauseIdlePanel.Controls.Add(CreateTimeCaption("时 / h", 56));
 
             _pauseMinuteBox = CreateTimeBox(78, 59);
             _pauseIdlePanel.Controls.Add(_pauseMinuteBox);
-            _pauseIdlePanel.Controls.Add(CreateTimeCaption("分", 134));
+            _pauseIdlePanel.Controls.Add(CreateTimeCaption("分 / m", 134));
 
             _pauseSecondBox = CreateTimeBox(156, 59);
             _pauseIdlePanel.Controls.Add(_pauseSecondBox);
-            _pauseIdlePanel.Controls.Add(CreateTimeCaption("秒", 212));
+            _pauseIdlePanel.Controls.Add(CreateTimeCaption("秒 / s", 212));
 
             _pauseStartButton = new Button
             {

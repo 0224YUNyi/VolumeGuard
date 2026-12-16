@@ -74,7 +74,7 @@ namespace VolumeGuard
                 }
                 else
                 {
-                    text.AppendLine("(配置文件不存在)");
+                    text.AppendLine("(配置文件不存在 / Config file not found)");
                 }
             }
             catch (Exception ex)
@@ -105,7 +105,7 @@ namespace VolumeGuard
 
                     if (files.Length == 0)
                     {
-                        text.AppendLine("(没有日志文件)");
+                        text.AppendLine("(没有日志文件 / No log files)");
                     }
 
                     foreach (FileInfo file in files)
@@ -121,7 +121,7 @@ namespace VolumeGuard
                 }
                 else
                 {
-                    text.AppendLine("(没有日志目录)");
+                    text.AppendLine("(没有日志目录 / No log directory)");
                 }
             }
             catch (Exception ex)

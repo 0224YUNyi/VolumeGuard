@@ -264,6 +264,7 @@ namespace VolumeGuard
                 string text = "收件人 / To: " + AuthorEmail + "\r\n"
                     + "主题 / Subject: VolumeGuard 反馈 / Feedback\r\n"
                     + "（请把下面内容粘贴到邮件正文；诊断报告在桌面，可手动作为附件添加）\r\n"
+                    + "(Paste the content below into the mail body; the report is on the desktop and can be attached manually.)\r\n"
                     + "--------------------------------------------------\r\n"
                     + report;
 
